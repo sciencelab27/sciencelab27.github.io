@@ -28,24 +28,120 @@ main,.right{min-width:0}
  .ans{padding:15px;font-size:16px}
 }
 
+.sopt:disabled{opacity:.55;cursor:default}.sopt.picked{opacity:1!important;outline:5px solid #102747}
+.hm{position:relative;min-height:calc(100vh - 40px);overflow:hidden;background:radial-gradient(ellipse at 20% 10%,#24366e 0,transparent 55%),radial-gradient(ellipse at 90% 90%,#3a1f5c 0,transparent 50%),#0a1230;color:#fff;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.hm-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 70%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 30%,#cfe3ff 50%,transparent 51%),radial-gradient(1px 1px at 85% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 50% 15%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 85%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 20% 90%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 92% 12%,#fff 50%,transparent 51%);background-size:420px 420px;opacity:.8}
+.hm-sun{position:absolute;left:-140px;top:50%;width:300px;height:300px;margin-top:-150px;border-radius:50%;background:radial-gradient(circle at 60% 45%,#fff3b0,#ffb21e 45%,#ff6a00 75%);box-shadow:0 0 90px 30px #ff8a1a66}
+.hm-orbit{position:absolute;left:10px;top:50%;border:1px solid #ffffff22;border-radius:50%;animation:spin linear infinite}
+.hm-orbit.o1{width:420px;height:420px;margin:-210px 0 0 -200px;animation-duration:26s}.hm-orbit.o2{width:640px;height:640px;margin:-320px 0 0 -310px;animation-duration:44s}.hm-orbit.o3{width:900px;height:900px;margin:-450px 0 0 -440px;animation-duration:70s}
+.pl{position:absolute;top:50%;right:-9px;border-radius:50%}.p1{width:18px;height:18px;margin-top:-9px;background:radial-gradient(circle at 35% 35%,#9fe0ff,#1e6fd9);box-shadow:0 0 12px #4aa3ff}.p2{width:16px;height:16px;margin-top:-8px;background:radial-gradient(circle at 35% 35%,#ffc29a,#c2512b)}.p3{width:34px;height:34px;right:-17px;margin-top:-17px;background:radial-gradient(circle at 35% 35%,#f6dcb0,#b8875a)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hm-inner{position:relative;z-index:2;max-width:880px;width:100%;text-align:center;margin-left:120px}
+.hm-tag{display:inline-block;padding:7px 16px;border:1px solid #ffffff44;border-radius:30px;font-size:15px;color:#cfe0ff;background:#ffffff10}
+.hm-title{font-size:clamp(40px,6vw,72px);font-weight:950;margin:18px 0 8px;letter-spacing:-1px;background:linear-gradient(90deg,#fff,#ffe08a 60%,#ffb24d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hm-sub{font-size:19px;color:#c4d3f2;margin:0 0 18px}
+.hm-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}.hm-chips span{padding:7px 14px;border-radius:20px;background:#ffffff18;font-weight:800;font-size:15px}.hm-chips .c1{background:#2f9e6a}.hm-chips .c2{background:#2f6fd8}.hm-chips .c3{background:#c2512b}.hm-chips .c4{background:#7b4bd6}
+.hm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hm-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 16px;border-radius:22px;text-decoration:none;color:#fff;background:#ffffff12;border:1px solid #ffffff2e;backdrop-filter:blur(6px);transition:transform .15s,background .15s}
+.hm-card:hover{transform:translateY(-4px);background:#ffffff22}.hm-card b{font-size:44px}.hm-card strong{font-size:24px}.hm-card small{color:#c4d3f2;font-size:15px}
+.hm-card.t{border-color:#6ea8ff}.hm-card.s{border-color:#5ee0a0}.hm-card.m{border-color:#ffc35e}
+.hm-link{margin-top:30px;color:#9fb3d9;font-size:14px}.hm-link code{background:#ffffff14;padding:5px 9px;border-radius:8px;color:#fff;word-break:break-all}.hm-link button{margin-left:6px;padding:5px 12px;border-radius:8px;background:#ffffff22;color:#fff;font-weight:800}
+@media(max-width:800px){.hm-cards{grid-template-columns:1fr}.hm-inner{margin-left:0}.hm-sun{left:-200px;opacity:.6}}
+#v-home+.copy,.view.on#v-home~.copy{}
+body.darkhome{background:#0a1230}body.darkhome .copy{color:#8193b8;background:#0a1230}
+.rankcard{background:linear-gradient(160deg,#1b2d5c,#102747);color:#fff;border:0}
+.rank-head{display:flex;justify-content:space-between;align-items:center}.rank-head h3{margin:0;font-size:21px}.rank-head .ctl{padding:8px 12px;font-size:14px}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;margin:16px 0 8px;text-align:center}
+.pd{display:flex;flex-direction:column;align-items:center;min-width:0}.pd .md{font-size:30px;line-height:1}.pd .nm{font-weight:950;font-size:19px;margin:4px 0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd .sc{font-size:14px;font-weight:800;color:#ffe08a}
+.pd .st{width:100%;border-radius:10px 10px 0 0;margin-top:6px;display:grid;place-items:center;font-size:22px;font-weight:950;color:#102747}
+.pd.r1 .st{height:86px;background:linear-gradient(#ffe27a,#f3b51b)}.pd.r2 .st{height:62px;background:linear-gradient(#eef2f7,#b8c4d3)}.pd.r3 .st{height:46px;background:linear-gradient(#f2c29a,#c9824b)}
+.pd.empty .nm{color:#ffffff55}
+.rk-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;margin-top:6px;border-radius:10px;background:#ffffff12;font-weight:850}.rk-row span{color:#ffe08a}
+.rk-note{font-size:13px;color:#b9c8e6;margin-top:8px}
+#rankOverlay{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 0,#2b3f7a,#0a1230 70%);color:#fff;display:flex;align-items:center;justify-content:center;padding:30px}
+.ro-inner{width:min(1100px,96vw)}.ro-head{display:flex;justify-content:space-between;align-items:center}.ro-head h1{font-size:44px;margin:0}
+#rankBig .podium{gap:22px;margin:30px 0 20px}#rankBig .pd .md{font-size:64px}#rankBig .pd .nm{font-size:40px}#rankBig .pd .sc{font-size:26px}#rankBig .pd .st{font-size:46px;border-radius:18px 18px 0 0}
+#rankBig .pd.r1 .st{height:220px}#rankBig .pd.r2 .st{height:160px}#rankBig .pd.r3 .st{height:115px}
+#rankBig .rk-row{font-size:26px;padding:14px 22px;margin-top:10px}
+
+#v-teacher .tq{min-height:calc(100vh - 40px);background:radial-gradient(ellipse at 15% 0,#24366e 0,transparent 50%),radial-gradient(ellipse at 95% 100%,#3a1f5c 0,transparent 45%),#0a1230;color:#fff;padding:12px 18px 18px}
+.tq-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tq-brand{display:flex;align-items:baseline;gap:12px}.tq-logo{font-size:26px;font-weight:950}.tq-logo b{color:#8ea2ff}.tq-unit{font-size:18px;font-weight:800;color:#ffe08a}
+.tq-modes{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:center}
+#v-teacher .mode{width:auto;margin:0;padding:9px 14px;border-radius:30px;background:#ffffff14;border:1px solid #ffffff22;color:#d9e3ff;font-weight:850;font-size:15px}
+#v-teacher .mode.active{background:linear-gradient(90deg,#5b50ff,#8a6bff);border-color:#b7aaff;color:#fff;box-shadow:0 0 14px #6a5cff88}
+.tq-pin{display:flex;flex-direction:column;align-items:center;background:#fff;color:#102747;border-radius:16px;padding:6px 18px;box-shadow:0 0 20px #8ea2ff55}.tq-pin small{font-size:12px;font-weight:800;color:#60748b}.tq-pin .pin{font-size:32px;letter-spacing:3px;color:#315fe7;line-height:1.1}
+.tq-sub{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 10px;font-size:13px;color:#9fb3d9;flex-wrap:wrap}
+#v-teacher .studentlink{color:#9fb3d9;margin:0}.tq-subbtns{display:flex;gap:8px}.tq-subbtns a,.tq-subbtns button{color:#cfe0ff;text-decoration:none;background:#ffffff12;border:1px solid #ffffff22;border-radius:10px;padding:6px 11px;font-weight:800;font-size:13px}
+.tq-err{margin:0 0 10px;padding:12px 16px;background:#3a0f18;border:2px solid #ff6b7a;border-radius:12px;color:#ffd0d6;font-weight:800}
+.tq-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.tq-q{background:#ffffff0f;border:1px solid #ffffff22;border-radius:22px;padding:18px 20px;min-height:min(56vh,520px);display:flex;flex-direction:column}
+.tq-qmeta{display:flex;align-items:center;gap:10px}.tq-qmeta .qnum{background:#ffb21e;color:#102747;padding:7px 14px;border-radius:12px;font-size:22px;font-weight:950}
+.tq-prog{color:#c4d3f2;font-weight:800}.tq-prog b{color:#fff;font-size:18px}.tq-mode{margin-left:auto;font-size:14px;color:#c4d3f2;background:#ffffff14;padding:5px 12px;border-radius:20px}
+#v-teacher .tq-q h1{font-size:clamp(26px,2.6vw,40px);line-height:1.4;text-align:center;margin:auto 10px 24px;padding-top:20px;color:#fff}
+#v-teacher .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+#v-teacher .ans{padding:22px 24px;border-radius:16px;font-size:clamp(20px,1.8vw,28px);font-weight:900;color:#102747;transition:opacity .2s}
+#v-teacher .ans.dim{opacity:.35}#v-teacher .correct{outline:6px solid #fff;box-shadow:0 0 26px #7dffb2}
+.tq-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tq-ctl button{padding:14px 18px;border-radius:14px;font-weight:900;font-size:17px;color:#fff;border:0}
+.c-prev{background:#ffffff1f}.c-next{background:#2879f4;flex:1;min-width:180px;font-size:19px!important}.c-reveal{background:#17ad61}.c-ex{background:#f0a31a}.c-re{background:#ffffff1f}
+.tq-tbtn{margin-top:8px;padding:7px 12px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-weight:850;font-size:14px}.tq-tbtn.off{background:#ffe08a;color:#102747;border-color:#ffe08a}.tq-side{display:flex;flex-direction:column;gap:12px}
+.tq-card{background:#ffffff0f;border:1px solid #ffffff22;border-radius:20px;padding:14px 16px}.tq-card h3{margin:0;font-size:18px}.tq-sm{color:#b9c8e6;font-size:14px;margin:6px 0 0}
+.tq-timer{display:flex;justify-content:space-between;align-items:center}#v-teacher .circle{width:78px;height:78px;border:8px solid #17ad61;font-size:30px;color:#fff}
+#v-teacher .rankcard{background:linear-gradient(160deg,#2a3f7e,#16224d);border:1px solid #6e86d955}
+#v-teacher .barrow{height:190px;padding:10px 4px 0;gap:14px}.tq-resp{margin-top:12px}.tq-resp-head{display:flex;justify-content:space-between;align-items:center}.tq-resp-head .tq-sm{margin:0}.bar-hide{height:150px;display:grid;place-items:center;color:#b9c8e6;font-weight:800;font-size:17px;border:1px dashed #ffffff33;border-radius:14px;width:100%}#v-teacher .barcol{color:#fff;font-size:14px}
+.tq-players summary{cursor:pointer;color:#c4d3f2;font-weight:800;margin-top:8px}#v-teacher .rankrow{border-color:#ffffff1a;color:#e5ecff;font-size:14px}
+@media(max-width:1100px){.tq-grid{grid-template-columns:1fr}.tq-modes{justify-content:flex-start}}
+
+.qx-lead{margin:4px 0}.qx-table{border-collapse:collapse;margin:12px auto;font-size:.62em;font-weight:800}.qx-table th,.qx-table td{border:1px solid currentColor;padding:6px 14px;text-align:center}.qx-table th{opacity:.85}
+.qx-box{border:2px solid currentColor;border-radius:12px;padding:20px 18px 10px;margin:16px auto 4px;position:relative;text-align:left;font-size:.66em;font-weight:750;line-height:1.6;max-width:900px}.qx-box>span{position:absolute;top:-.8em;left:50%;transform:translateX(-50%);padding:0 10px;font-weight:900}
+#v-teacher .qx-box>span{background:#1a2550}#v-student .qx-box>span{background:#fff}
+#v-teacher .tq-q h1.rich{font-size:clamp(22px,2.1vw,32px);margin-top:8px;padding-top:8px}#v-teacher .tq-q h1.rich .qx-lead{text-align:left}
+#v-teacher .answers.five{grid-template-columns:repeat(5,1fr)}#v-teacher .answers.five .ans{padding:16px 10px;text-align:center}
+.a5{background:#c9a7ff}
+#v-student #sq.rich{font-size:18px;text-align:left}#v-student #sq.rich .qx-table{font-size:15px;margin:10px auto}#v-student #sq.rich .qx-box{font-size:16px}
 .view{display:none}.view.on{display:block}
 .copy{text-align:center;font-size:12px;color:#60748b;padding:10px 0 16px}
 .studentlink{font-size:13px;color:#60748b;margin-left:6px;word-break:break-all}
 </style></head><body>
 
 <!-- 첫 화면 -->
-<section class="view" id="v-home"><div class="setup"><div class="card" style="text-align:center;padding:55px"><div class="logo">⚗ Quiz<b>Class</b></div><h1>태양계의 구성 복습 퀴즈</h1><p class="small">VII. 태양계 · 1. 태양계의 구성 · 기본·보통·도전 15문제</p><p><a href="#teacher"><button class="ctl primary">👩‍🏫 교사 화면</button></a> <a href="#student"><button class="ctl success">📱 학생 참여</button></a> <a href="#manage"><button class="ctl warn">📝 문제 관리</button></a></p><p class="small">교사가 방을 만든 뒤 학생에게 PIN과 학생 주소(이 파일 주소 뒤에 #student)를 알려 주세요.</p></div></div></section>
+<section class="view" id="v-home"><div class="hm">
+<div class="hm-stars"></div>
+<div class="hm-sun"></div><div class="hm-orbit o1"><span class="pl p1"></span></div><div class="hm-orbit o2"><span class="pl p2"></span></div><div class="hm-orbit o3"><span class="pl p3"></span></div>
+<div class="hm-inner">
+ <div class="hm-tag">VII. 태양계 · 1. 태양계의 구성</div>
+ <h1 class="hm-title">태양계 복습 퀴즈</h1>
+ <p class="hm-sub">천체의 종류 · 지구형과 목성형 행성 · 활동하는 태양</p>
+ <div class="hm-chips"><span>총 18문제</span><span class="c1">기본 5</span><span class="c2">보통 5</span><span class="c3">도전 5</span><span class="c4">심화 3</span></div>
+ <div class="hm-cards">
+  <a class="hm-card t" href="#teacher"><b>👩‍🏫</b><strong>교사 화면</strong><small>방을 만들고 문제를 진행해요</small></a>
+  <a class="hm-card s" href="#student"><b>📱</b><strong>학생 참여</strong><small>PIN을 넣고 입장해요</small></a>
+  <a class="hm-card m" href="#manage"><b>📝</b><strong>문제 관리</strong><small>문제를 고치거나 더해요</small></a>
+ </div>
+ <p class="hm-link">학생 주소 <code id="hmLink"></code> <button type="button" id="hmCopy">복사</button></p>
+</div></div></section>
 
 <!-- 교사 화면 -->
-<section class="view" id="v-teacher"><header class=top><div class=logo>⚗ Quiz<b>Class</b></div><a href="#home"><button class=pill>⌂ 홈</button></a><a href="#manage"><button class=pill>▣ 문제 관리</button></a><span class="studentlink" id="slink"></span><div class=spacer></div><div class=room>태양계의 구성<br>PIN <span class=pin id=pin>------</span></div></header>
-<div id="errorBox" class="hidden" style="max-width:1500px;margin:12px auto 0;padding:14px 18px;background:#fff0f0;border:2px solid #ef5350;border-radius:14px;color:#9b1c1c;font-weight:800"></div><div class=layout><aside class=side><h3>게임 모드</h3><button class="mode active" data-m="기본 퀴즈">🎯 기본 퀴즈</button><button class=mode data-m="스피드 퀴즈">⚡ 스피드 퀴즈</button><button class=mode data-m="골든벨">🔔 골든벨</button><button class=mode data-m="서바이벌">❤️ 서바이벌</button><button class=mode data-m="익명 형성평가">📊 익명 형성평가</button><hr><p>현재 문제</p><h2 id=progress>0 / 0</h2><button class="ctl gray" id="newRoomBtn">새 방 만들기</button></aside>
-<main><section class="card question"><div class=qmeta><span class=qnum id=qnum>Q</span><span class=pill>중학교 과학</span></div><h1 id=qtext>학생 입장을 확인한 뒤 문제를 시작하세요.</h1><div class=answers id=answers></div></section>
-<section class=card><div class=controls><button class="ctl primary" id=prevBtn>◀ 이전</button><button class="ctl danger" id=startBtn>▶ 문제 시작</button><button class="ctl primary" id=nextBtn>다음 ▶</button><button class="ctl success" id=revealBtn>👁 정답 공개</button><button class="ctl warn" id=exBtn>📖 해설</button></div></section>
-<section class=card><h3>🏆 실시간 순위</h3><div id=ranking></div></section></main>
-<aside class=right><section class="card timer"><div><h3>⌛ 남은 시간</h3><div class=small id=modeLabel></div></div><div class=circle id=time>--</div></section>
-<section class=card><h3>응답 현황 <span id=submitted></span></h3><div class=barrow id=bars></div><p class=small id=waiting></p></section>
-<section class=card><h3>참여 학생 <span id=pcount></span></h3><div id=players></div></section></aside></div></section>
-
+<section class="view" id="v-teacher"><div class="tq">
+<header class="tq-top"><div class="tq-brand"><span class="tq-logo">🪐 Quiz<b>Class</b></span><span class="tq-unit">태양계 복습 퀴즈</span></div>
+<div class="tq-modes"><button class="mode active" data-m="기본 퀴즈">🎯 기본</button><button class=mode data-m="스피드 퀴즈">⚡ 스피드</button><button class=mode data-m="골든벨">🔔 골든벨</button><button class=mode data-m="서바이벌">❤️ 서바이벌</button><button class=mode data-m="익명 형성평가">📊 익명 평가</button></div>
+<div class="tq-pin"><small>입장 PIN</small><span class=pin id=pin>------</span></div></header>
+<div class="tq-sub"><span class="studentlink" id="slink"></span><span class="tq-subbtns"><a href="#home">⌂ 홈</a><a href="#manage">📝 문제 관리</a><button type=button id="newRoomBtn">새 방 만들기</button></span></div>
+<div id="errorBox" class="hidden tq-err"></div>
+<div class="tq-grid">
+ <main class="tq-main">
+  <section class="tq-q"><div class=tq-qmeta><span class=qnum id=qnum>Q</span><span class=tq-prog>문제 <b id=progress>0 / 0</b></span><span class=tq-mode id=modeLabel></span></div>
+   <h1 id=qtext>학생 입장을 확인한 뒤 '다음 문제 ▶'를 누르세요.</h1><div class=answers id=answers></div></section>
+  <section class="tq-ctl"><button class="c-prev" id=prevBtn>◀ 이전</button><button class="c-next" id=nextBtn>다음 문제 ▶</button><button class="c-reveal" id=revealBtn>👁 정답 공개</button><button class="c-ex" id=exBtn>📖 해설</button><button class="c-re" id=startBtn>↻ 시간 다시 주기</button></section>
+  <section class="tq-card tq-resp"><div class=tq-resp-head><h3>📊 응답 현황</h3><p class=tq-sm id=waiting></p></div><div class=barrow id=bars></div>
+   <details class=tq-players><summary>참여 학생 <span id=pcount></span></summary><div id=players></div></details></section>
+ </main>
+ <aside class="tq-side">
+  <section class="tq-card tq-timer"><div><h3>⌛ 남은 시간</h3><p id=submitted class=tq-sm></p><button type=button id=timerBtn class=tq-tbtn>⏱ 시간 제한 켜짐</button></div><div class=circle id=time>--</div></section>
+  <section class="tq-card rankcard"><div class=rank-head><h3>🏆 실시간 순위</h3><button class="ctl warn" id=rankBigBtn>크게 보기</button></div><div id=ranking></div></section>
+ </aside>
+</div></div></section>
+<div id=rankOverlay class=hidden><div class=ro-inner><div class=ro-head><h1>🏆 순위 발표</h1><button class="ctl gray" id=rankCloseBtn>닫기 ✕</button></div><div id=rankBig></div></div></div>
 <!-- 학생 화면 -->
 <section class="view" id="v-student"><div class=student>
 <div class=card id=joinbox><div class=logo>Quiz<b>Class</b></div><h2>수업 참여</h2>
@@ -62,7 +158,7 @@ main,.right{min-width:0}
 <select id=setSel class=field></select><div class=controls><button class="ctl primary" id=setAddBtn>목록 뒤에 추가</button><button class="ctl warn" id=setReplaceBtn>기존 문제 지우고 바꾸기</button></div>
 <details style="margin-top:14px"><summary class=small style="cursor:pointer">다른 문제 세트 붙여넣기 (Claude가 만들어 준 세트 코드)</summary><textarea id=setJson class=field style="min-height:140px;font-family:monospace;font-size:13px" placeholder='[{"q":"문제","opts":["보기1","보기2","보기3","보기4"],"ans":0,"sec":15,"ex":"해설"}]'></textarea><div class=controls><button class="ctl primary" id=jsonAddBtn>붙여넣은 세트 추가</button><button class="ctl warn" id=jsonReplaceBtn>기존 문제 지우고 바꾸기</button></div></details>
 <div id=setMsg class=small style="margin-top:10px;font-weight:800"></div></div>
-<div class=grid2><div class=card><h2>문제 추가</h2><textarea id=mq class=field placeholder="문제"></textarea><input id=o0 class=field placeholder="① 보기"><input id=o1 class=field placeholder="② 보기"><input id=o2 class=field placeholder="③ 보기 (OX 문제면 비워 두기)"><input id=o3 class=field placeholder="④ 보기 (OX 문제면 비워 두기)"><select id=mans class=field><option value=0>정답 ①</option><option value=1>정답 ②</option><option value=2>정답 ③</option><option value=3>정답 ④</option></select><input id=msec type=number class=field value=15 min=5><textarea id=mex class=field placeholder="해설"></textarea><button class="ctl success" id=addBtn>+ 문제 추가</button></div>
+<div class=grid2><div class=card><h2>문제 추가</h2><textarea id=mq class=field placeholder="문제"></textarea><input id=o0 class=field placeholder="① 보기"><input id=o1 class=field placeholder="② 보기"><input id=o2 class=field placeholder="③ 보기 (OX 문제면 비워 두기)"><input id=o3 class=field placeholder="④ 보기 (OX 문제면 비워 두기)"><input id=o4 class=field placeholder="⑤ 보기 (필요할 때만)"><select id=mans class=field><option value=0>정답 ①</option><option value=1>정답 ②</option><option value=2>정답 ③</option><option value=3>정답 ④</option><option value=4>정답 ⑤</option></select><input id=msec type=number class=field value=15 min=5><textarea id=mex class=field placeholder="해설"></textarea><button class="ctl success" id=addBtn>+ 문제 추가</button></div>
 <div class=card><h2>문제 목록 <span id=cnt></span></h2><button class="ctl danger" id=clearBtn style="margin-bottom:8px">문제 모두 지우기</button><div id=list></div></div></div></div></section>
 
 <div class="copy">Copyright 2026 sapphire</div>
@@ -79,13 +175,15 @@ const QC_CONFIG={
  appId:"1:412075132650:web:5630ae2484e7dcd1393993"
 };
 const QC_ROOT="quizclass_v2";
-const QUESTION_SETS={"태양계의 구성 복습 15문제 (VII-1, 기본·보통·도전)": [{"q": "[기본] 태양계의 중심에 있으며 스스로 빛을 내는 천체는?", "opts": ["지구", "태양", "달", "목성"], "ans": 1, "sec": 15, "ex": "태양은 태양계의 중심에 있으며 스스로 빛을 내는 천체입니다."}, {"q": "[기본] 위성은 태양을 중심으로 공전한다.", "opts": ["O", "X"], "ans": 1, "sec": 15, "ex": "위성은 행성을 중심으로 공전합니다. 예) 달은 지구의 위성"}, {"q": "[기본] 광구에 나타나는 불규칙한 모양의 어두운 부분은?", "opts": ["쌀알 무늬", "홍염", "흑점", "코로나"], "ans": 2, "sec": 15, "ex": "흑점은 광구에 나타나는 불규칙한 모양의 어두운 부분으로, 주변보다 온도가 낮아 어둡게 보입니다."}, {"q": "[기본] 지구형 행성은 목성형 행성보다 질량과 반지름이 크다.", "opts": ["O", "X"], "ans": 1, "sec": 15, "ex": "지구형 행성은 목성형 행성보다 질량과 반지름이 비교적 작습니다."}, {"q": "[기본] 태양에서 전기적 성질을 띤 입자들이 우주로 방출되는 것은?", "opts": ["오로라", "플레어", "코로나", "태양풍"], "ans": 3, "sec": 15, "ex": "태양에서 우주로 방출되는 전기적 성질을 띤 입자들을 태양풍이라고 합니다."}, {"q": "[보통] 목성형 행성이 아닌 것은?", "opts": ["토성", "천왕성", "화성", "해왕성"], "ans": 2, "sec": 20, "ex": "화성은 지구형 행성입니다. 목성형 행성: 목성, 토성, 천왕성, 해왕성"}, {"q": "[보통] 채층 위로 넓게 뻗어 있으며 진주색을 띠는 태양의 대기는?", "opts": ["코로나", "채층", "광구", "흑점"], "ans": 0, "sec": 20, "ex": "코로나는 채층 위로 넓게 뻗어 있으며 진주색을 띱니다. 채층은 광구 바로 위를 얇게 둘러싸며 붉은색을 띱니다."}, {"q": "[보통] 혜성은 얼음과 먼지로 이루어져 있고, 태양과 가까워질 때 꼬리가 생긴다.", "opts": ["O", "X"], "ans": 0, "sec": 20, "ex": "혜성은 얼음과 먼지로 이루어져 있고, 태양과 가까워지면 꼬리가 생깁니다."}, {"q": "[보통] 광구에서 코로나까지 물질이 솟아오르는 현상은?", "opts": ["플레어", "홍염", "쌀알 무늬", "오로라"], "ans": 1, "sec": 20, "ex": "홍염은 광구에서 코로나까지 물질이 솟아오르는 현상입니다. 플레어는 흑점 부근의 강력한 폭발입니다."}, {"q": "[보통] 흑점 수는 약 몇 년을 주기로 많아졌다 적어질까?", "opts": ["약 1년", "약 5년", "약 11년", "약 100년"], "ans": 2, "sec": 20, "ex": "흑점 수는 약 11년을 주기로 많아졌다 적어지며, 태양 활동이 활발할수록 많아집니다."}, {"q": "[도전] 명왕성이 행성이 아닌 왜소 행성으로 분류되는 까닭은?", "opts": ["태양을 중심으로 공전하지 않아서", "궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못해서", "모양이 둥글지 않아서", "스스로 빛을 내서"], "ans": 1, "sec": 30, "ex": "명왕성은 태양을 중심으로 공전하고 둥글지만, 궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못해 왜소 행성으로 분류됩니다."}, {"q": "[도전] 질량 14.54, 반지름 4.01(지구 = 1), 위성 27개, 고리가 있는 행성은 어느 무리일까?", "opts": ["지구형 행성", "목성형 행성"], "ans": 1, "sec": 30, "ex": "질량과 반지름이 크고, 위성이 많으며, 고리가 있으므로 목성형 행성입니다. (천왕성)"}, {"q": "[도전] 흑점은 주변보다 온도가 높아서 어둡게 보인다.", "opts": ["O", "X"], "ans": 1, "sec": 30, "ex": "흑점은 주변보다 온도가 낮아서 어둡게 보입니다."}, {"q": "[도전] 태양 활동이 활발할 때 지구에 나타날 수 있는 일로 옳지 않은 것은?", "opts": ["오로라가 더 자주 나타난다", "무선 통신 장애가 생길 수 있다", "지구의 공전 속도가 빨라진다", "GPS 오류가 생길 수 있다"], "ans": 2, "sec": 30, "ex": "태양 활동이 활발하면 오로라, 통신 장애, GPS 오류, 인공위성·전력 시스템 장애 등이 생길 수 있지만 지구의 공전 속도는 변하지 않습니다."}, {"q": "[도전] 가니메데는 목성을 중심으로 공전하고, 모양이 둥글며, 수성보다 크다. 가니메데는 무엇일까?", "opts": ["행성", "왜소 행성", "소행성", "위성"], "ans": 3, "sec": 30, "ex": "가니메데는 행성인 목성을 중심으로 공전하므로 위성입니다. 크기가 아니라 무엇을 중심으로 공전하는지가 기준입니다."}]};
+const QUESTION_SETS={"태양계의 구성 복습 18문제 (기본·보통·도전·심화)": [{"q": "[기본] 태양계의 중심에 있으며 스스로 빛을 내는 천체는?", "opts": ["지구", "태양", "달", "목성"], "ans": 1, "sec": 20, "ex": "태양은 태양계의 중심에 있으며 스스로 빛을 내는 천체입니다."}, {"q": "[기본] 위성은 태양을 중심으로 공전한다.", "opts": ["O", "X"], "ans": 1, "sec": 20, "ex": "위성은 행성을 중심으로 공전합니다. 예) 달은 지구의 위성"}, {"q": "[기본] 광구에 나타나는 불규칙한 모양의 어두운 부분은?", "opts": ["쌀알 무늬", "홍염", "흑점", "코로나"], "ans": 2, "sec": 20, "ex": "흑점은 광구에 나타나는 불규칙한 모양의 어두운 부분으로, 주변보다 온도가 낮아 어둡게 보입니다."}, {"q": "[기본] 지구형 행성은 목성형 행성보다 질량과 반지름이 크다.", "opts": ["O", "X"], "ans": 1, "sec": 20, "ex": "지구형 행성은 목성형 행성보다 질량과 반지름이 비교적 작습니다."}, {"q": "[기본] 태양에서 전기적 성질을 띤 입자들이 우주로 방출되는 것은?", "opts": ["오로라", "플레어", "코로나", "태양풍"], "ans": 3, "sec": 20, "ex": "태양에서 우주로 방출되는 전기적 성질을 띤 입자들을 태양풍이라고 합니다."}, {"q": "[보통] 목성형 행성이 아닌 것은?", "opts": ["토성", "천왕성", "화성", "해왕성"], "ans": 2, "sec": 25, "ex": "화성은 지구형 행성입니다. 목성형 행성: 목성, 토성, 천왕성, 해왕성"}, {"q": "[보통] 채층 위로 넓게 뻗어 있으며 진주색을 띠는 태양의 대기는?", "opts": ["코로나", "채층", "광구", "흑점"], "ans": 0, "sec": 25, "ex": "코로나는 채층 위로 넓게 뻗어 있으며 진주색을 띱니다. 채층은 광구 바로 위를 얇게 둘러싸며 붉은색을 띱니다."}, {"q": "[보통] 혜성은 얼음과 먼지로 이루어져 있고, 태양과 가까워질 때 꼬리가 생긴다.", "opts": ["O", "X"], "ans": 0, "sec": 25, "ex": "혜성은 얼음과 먼지로 이루어져 있고, 태양과 가까워지면 꼬리가 생깁니다."}, {"q": "[보통] 광구에서 코로나까지 물질이 솟아오르는 현상은?", "opts": ["플레어", "홍염", "쌀알 무늬", "오로라"], "ans": 1, "sec": 25, "ex": "홍염은 광구에서 코로나까지 물질이 솟아오르는 현상입니다. 플레어는 흑점 부근의 강력한 폭발입니다."}, {"q": "[보통] 흑점 수는 약 몇 년을 주기로 많아졌다 적어질까?", "opts": ["약 1년", "약 5년", "약 11년", "약 100년"], "ans": 2, "sec": 25, "ex": "흑점 수는 약 11년을 주기로 많아졌다 적어지며, 태양 활동이 활발할수록 많아집니다."}, {"q": "[도전] 명왕성이 행성이 아닌 왜소 행성으로 분류되는 까닭은?", "opts": ["태양을 중심으로 공전하지 않아서", "궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못해서", "모양이 둥글지 않아서", "스스로 빛을 내서"], "ans": 1, "sec": 40, "ex": "명왕성은 태양을 중심으로 공전하고 둥글지만, 궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못해 왜소 행성으로 분류됩니다."}, {"q": "[도전] 질량 14.54, 반지름 4.01(지구 = 1), 위성 27개, 고리가 있는 행성은 어느 무리일까?", "opts": ["지구형 행성", "목성형 행성"], "ans": 1, "sec": 40, "ex": "질량과 반지름이 크고, 위성이 많으며, 고리가 있으므로 목성형 행성입니다. (천왕성)"}, {"q": "[도전] 흑점은 주변보다 온도가 높아서 어둡게 보인다.", "opts": ["O", "X"], "ans": 1, "sec": 40, "ex": "흑점은 주변보다 온도가 낮아서 어둡게 보입니다."}, {"q": "[도전] 태양 활동이 활발할 때 지구에 나타날 수 있는 일로 옳지 않은 것은?", "opts": ["오로라가 더 자주 나타난다", "무선 통신 장애가 생길 수 있다", "지구의 공전 속도가 빨라진다", "GPS 오류가 생길 수 있다"], "ans": 2, "sec": 40, "ex": "태양 활동이 활발하면 오로라, 통신 장애, GPS 오류, 인공위성·전력 시스템 장애 등이 생길 수 있지만 지구의 공전 속도는 변하지 않습니다."}, {"q": "[도전] 가니메데는 목성을 중심으로 공전하고, 모양이 둥글며, 수성보다 크다. 가니메데는 무엇일까?", "opts": ["행성", "왜소 행성", "소행성", "위성"], "ans": 3, "sec": 40, "ex": "가니메데는 행성인 목성을 중심으로 공전하므로 위성입니다. 크기가 아니라 무엇을 중심으로 공전하는지가 기준입니다."}, {"q": "[심화] 표는 태양계 행성 A~D의 특징을 나타낸 것이다.", "table": {"head": ["행성", "질량(지구=1)", "반지름(지구=1)", "위성 수(개)", "고리"], "rows": [["A", "0.11", "0.53", "2", "없음"], ["B", "95.14", "9.45", "83", "있음"], ["C", "0.82", "0.95", "0", "없음"], ["D", "17.09", "3.88", "14", "있음"]]}, "q2": "이에 대한 설명으로 옳은 것만을 〈보기〉에서 있는 대로 고른 것은?", "box": ["ㄱ. A와 C는 지구형 행성이다.", "ㄴ. B는 D보다 반지름이 크다.", "ㄷ. 위성이 있는 행성은 모두 목성형 행성이다."], "opts": ["ㄱ", "ㄱ, ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"], "ans": 1, "sec": 60, "ex": "ㄱ. A·C는 질량과 반지름이 작고 고리가 없는 지구형 행성(화성·금성)이다. ㄴ. 반지름 B 9.45 > D 3.88. ㄷ. A는 위성이 2개지만 지구형 행성이므로 틀렸다. 위성이 '있는지'가 아니라 '많은지'를 봐야 한다."}, {"q": "[심화] 표는 연도별 흑점 수(연평균)를 나타낸 것이다.", "table": {"head": ["연도", "2000년", "2008년", "2014년", "2019년"], "rows": [["흑점 수", "173.8", "4.1", "113.6", "3.6"]]}, "q2": "이에 대한 설명으로 옳은 것만을 〈보기〉에서 있는 대로 고른 것은?", "box": ["ㄱ. 2014년경은 2008년경보다 태양 활동이 활발했다.", "ㄴ. 2014년경은 2019년경보다 홍염과 플레어가 자주 나타났을 것이다.", "ㄷ. 2014년경 이후 태양 활동이 다시 활발해지는 시기는 약 11년 뒤인 2025년경으로 예상할 수 있다."], "opts": ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"], "ans": 4, "sec": 60, "ex": "흑점 수가 많을수록 태양 활동이 활발하고, 이때 코로나가 커지며 홍염과 플레어가 자주 나타난다. 흑점 수는 약 11년 주기로 변하므로 2014년경 + 11년 ≈ 2025년경을 예상할 수 있다. 모두 옳다."}, {"q": "[심화] 다음은 태양에 대한 학생들의 설명이다.", "box": ["ㄱ. 채층은 광구 바로 위를 얇게 둘러싼 부분이며 붉은색을 띤다.", "ㄴ. 흑점은 태양의 대기에서 나타나는 현상이다.", "ㄷ. 플레어가 나타나면 채층의 일부가 매우 밝아진다."], "q2": "옳은 것만을 〈보기〉에서 있는 대로 고른 것은?", "opts": ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"], "ans": 2, "sec": 60, "ex": "ㄱ. 옳다. ㄴ. 흑점은 광구에 나타나는 어두운 부분이므로 틀렸다. (태양의 대기에서 나타나는 현상은 홍염과 플레어) ㄷ. 옳다."}]};
+function escQ(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function richQ(q){let h='<div class=qx-lead>'+escQ(q.q)+'</div>';if(q.table&&q.table.head)h+='<table class=qx-table><tr>'+q.table.head.map(c=>'<th>'+escQ(c)+'</th>').join('')+'</tr>'+(q.table.rows||[]).map(r=>'<tr>'+r.map(c=>'<td>'+escQ(c)+'</td>').join('')+'</tr>').join('')+'</table>';if(q.q2)h+='<div class=qx-lead>'+escQ(q.q2)+'</div>';if(q.box&&q.box.length)h+='<div class=qx-box><span>〈보기〉</span>'+q.box.map(l=>'<div>'+escQ(l)+'</div>').join('')+'</div>';return h}
 const DEFAULT_Q=QUESTION_SETS[Object.keys(QUESTION_SETS)[0]];
 const $=id=>document.getElementById(id);
 let db=null,fbErr=null;
 try{firebase.initializeApp(QC_CONFIG);db=firebase.firestore()}catch(e){fbErr=e}
 const started={};
-function route(){const v=(location.hash||"#home").slice(1);const name=["teacher","student","manage"].includes(v)?v:"home";document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+name));if(!started[name]){started[name]=true;({teacher:initTeacher,student:initStudent,manage:initManage,home:()=>{}})[name]()}else if(name==="manage"&&window.reloadManage)reloadManage()}
+function route(){const v=(location.hash||"#home").slice(1);const name=["teacher","student","manage"].includes(v)?v:"home";document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+name));document.body.classList.toggle("darkhome",name==="home"||name==="teacher");if(!started[name]){started[name]=true;({teacher:initTeacher,student:initStudent,manage:initManage,home:()=>{}})[name]()}else if(name==="manage"&&window.reloadManage)reloadManage()}
 window.addEventListener("hashchange",route);
 
 /* ---------- 교사 ---------- */
@@ -101,20 +199,29 @@ function initTeacher(){
  async function patch(o){try{await db.collection(QC_ROOT).doc(room).update(o)}catch(e){showError(e)}}
  $("newRoomBtn").onclick=()=>{if(confirm("새 방을 만들까요? 학생들은 새 PIN으로 다시 들어와야 합니다."))newRoom()};
  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>patch({mode:b.dataset.m}));
- $("startBtn").onclick=async()=>{let q=questions[state?.idx];if(!q)return alert("먼저 '다음'을 눌러 문제를 선택하세요.");let ps={};Object.entries(players).forEach(([n,p])=>ps[n]={...p,answer:null,correct:null,answeredAt:null});await patch({players:ps,running:true,reveal:false,endAt:Date.now()+q.sec*1000})};
- $("nextBtn").onclick=()=>state&&state.idx<questions.length-1&&patch({idx:state.idx+1,running:false,reveal:false,endAt:0});
- $("prevBtn").onclick=()=>state&&state.idx>0&&patch({idx:state.idx-1,running:false,reveal:false,endAt:0});
+ async function startAt(i){let q=questions[i];if(!q)return;let ps={};Object.entries(players).forEach(([n,p])=>ps[n]={...p,answer:null,correct:null,answeredAt:null});await patch({idx:i,players:ps,running:true,reveal:false,endAt:state.noTimer?0:Date.now()+(q.sec||15)*1000})}
+ $("timerBtn").onclick=()=>{if(!state)return;const nt=!state.noTimer;patch(nt?{noTimer:true,endAt:0}:{noTimer:false,endAt:state.running?Date.now()+((questions[state.idx]||{}).sec||15)*1000:0})};
+ $("startBtn").onclick=()=>{if(!questions[state?.idx])return alert("먼저 '다음 ▶'을 눌러 문제를 선택하세요.");startAt(state.idx)};
+ $("nextBtn").onclick=()=>{if(state&&state.idx<questions.length-1)startAt(state.idx+1)};
+ $("prevBtn").onclick=()=>{if(state&&state.idx>0)startAt(state.idx-1)};
  $("revealBtn").onclick=()=>patch({reveal:true,running:false});
  $("exBtn").onclick=()=>alert(questions[state?.idx]?.ex||"등록된 해설이 없습니다.");
+ let rankRows=[],rankHtml=null;
+ function esc2(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+ function rankView(rows,n){if(!rows.length)return "<p class=rk-note>학생이 입장하면 순위가 표시됩니다.</p>";const top=rows.slice(0,3),pd=(r,i)=>{const md=["🥇","🥈","🥉"][i];if(!r)return `<div class="pd r${i+1} empty"><div class=md>${md}</div><div class=nm>-</div><div class=sc>&nbsp;</div><div class=st>${i+1}</div></div>`;return `<div class="pd r${i+1}"><div class=md>${md}</div><div class=nm>${esc2(r[1].name||r[0])}</div><div class=sc>${r[1].score||0}점</div><div class=st>${i+1}</div></div>`};return `<div class=podium>${pd(top[1],1)}${pd(top[0],0)}${pd(top[2],2)}</div>`+rows.slice(3,n).map((r,i)=>`<div class=rk-row><b>${i+4}. ${esc2(r[1].name||r[0])}</b><span>${r[1].score||0}점</span></div>`).join("")}
+ $("rankBigBtn").onclick=()=>{$("rankOverlay").classList.remove("hidden");render()};
+ $("rankCloseBtn").onclick=()=>$("rankOverlay").classList.add("hidden");
  function render(){
   if(!state)return;$("pin").textContent=room;$("modeLabel").textContent=state.mode;$("progress").textContent=`${state.idx+1<1?0:state.idx+1} / ${questions.length}`;
   document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("active",x.dataset.m===state.mode));
-  let q=questions[state.idx];if(q){$("qnum").textContent="Q "+(state.idx+1);$("qtext").textContent=q.q;$("answers").innerHTML=q.opts.map((x,i)=>`<div class="ans a${i+1} ${state.reveal&&i===q.ans?'correct':''}">${i+1}　${x}</div>`).join("")}else{$("qtext").textContent="학생 입장을 확인한 뒤 다음 문제를 선택하세요.";$("answers").innerHTML=""}
+  let q=questions[state.idx];if(q){$("qnum").textContent="Q "+(state.idx+1);$("qtext").innerHTML=richQ(q);$("qtext").classList.toggle("rich",!!(q.table||q.box));$("answers").innerHTML=q.opts.map((x,i)=>`<div class="ans a${i+1} ${state.reveal?(i===q.ans?'correct':'dim'):''}">${"①②③④⑤"[i]}　${escQ(x)}</div>`).join("");$("answers").classList.toggle("five",q.opts.length===5)}else{$("qtext").classList.remove("rich");$("qtext").textContent="학생 입장을 확인한 뒤 '다음 문제 ▶'를 누르세요.";$("answers").innerHTML=""}
   let arr=Object.entries(players),n=q?q.opts.length:4,counts=Array(n).fill(0);arr.forEach(([k,p])=>{if(Number.isInteger(p.answer)&&p.answer<n)counts[p.answer]++});let mx=Math.max(1,...counts),sub=counts.reduce((a,b)=>a+b,0);
-  $("submitted").textContent=`${sub} / ${arr.length}명 제출`;$("bars").innerHTML=counts.map((c,i)=>`<div class=barcol><b>${c}명</b><div class=bar style="height:${Math.max(7,c/mx*145)}px"></div>${q&&q.opts.length===2?q.opts[i]:i+1}</div>`).join("");$("waiting").textContent=arr.length-sub?`미제출 ${arr.length-sub}명`:"모두 제출했습니다.";$("pcount").textContent=`${arr.length}명`;
+  $("submitted").textContent=`${sub} / ${arr.length}명 제출`;$("bars").innerHTML=state.running?`<div class=bar-hide>🙈 답을 고르는 중이에요 · 정답 공개 때 응답 비율이 나와요</div>`:counts.map((c,i)=>`<div class=barcol><b>${c}명</b><div class=bar style="height:${Math.max(7,c/mx*145)}px"></div>${q&&q.opts.length===2?q.opts[i]:i+1}</div>`).join("");$("waiting").textContent=arr.length-sub?`미제출 ${arr.length-sub}명`:"모두 제출했습니다.";$("pcount").textContent=`${arr.length}명`;
   $("players").innerHTML=arr.map(([k,p])=>`<div class=rankrow><span>${state.mode==="익명 형성평가"?"학생":(p.name||k)}</span><span>${p.answer==null?"대기":"제출 ✓"} ${p.alive===false?" · 탈락":""}</span></div>`).join("")||"<span class=small>아직 입장한 학생이 없습니다.</span>";
-  let ranked=arr.filter(x=>state.mode!=="익명 형성평가").sort((a,b)=>(b[1].score||0)-(a[1].score||0));$("ranking").innerHTML=state.mode==="익명 형성평가"?"<span class=small>익명 모드에서는 순위를 표시하지 않습니다.</span>":ranked.slice(0,5).map(([k,p],i)=>`<div class=rankrow><b>${i+1}. ${p.name||k}</b><b>${p.score||0}점</b></div>`).join("")||"<span class=small>응답 후 순위가 표시됩니다.</span>";
-  let remain=state.running?Math.max(0,Math.ceil((state.endAt-Date.now())/1000)):0;$("time").textContent=q?(state.running?remain:"Ⅱ"):"--";if(state.running&&remain<=0)patch({running:false});
+  if(state.mode==="익명 형성평가"){rankHtml=null;$("ranking").innerHTML="<p class=rk-note>📊 익명 형성평가 중에는 순위를 숨깁니다.<br>다른 모드로 바꾸면 점수가 이어서 표시돼요.</p>"}else{if(!state.running||rankHtml===null){rankRows=arr.slice().sort((a,b)=>(b[1].score||0)-(a[1].score||0)||((a[1].answeredAt||0)-(b[1].answeredAt||0)));rankHtml=1}$("ranking").innerHTML=rankView(rankRows,5)+(state.running?"<p class=rk-note>⏳ 정답 공개 후 순위가 바뀌어요</p>":"")}
+  if(!$("rankOverlay").classList.contains("hidden"))$("rankBig").innerHTML=state.mode==="익명 형성평가"?"<p style=font-size:28px>익명 형성평가 중에는 순위를 숨깁니다.</p>":rankView(rankRows,10);
+  const tb=$("timerBtn");tb.textContent=state.noTimer?"♾ 시간 제한 없음":"⏱ 시간 제한 켜짐";tb.classList.toggle("off",!!state.noTimer);
+  let remain=state.running&&!state.noTimer?Math.max(0,Math.ceil((state.endAt-Date.now())/1000)):0;$("time").textContent=q?(state.running?(state.noTimer?"∞":remain):"Ⅱ"):"--";if(state.running&&!state.noTimer&&state.endAt&&remain<=0)patch({running:false});
  }
  setInterval(render,500);ensure();
 }
@@ -151,9 +258,11 @@ function initStudent(){
   if(!state||!player)return;let q=state.questions&&state.questions[state.idx];
   $("status").textContent=state.mode+" · "+who+" · "+(player.score||0)+"점";
   $("hearts").textContent=state.mode==="서바이벌"?"내 생명 "+"❤️".repeat(player.lives==null?3:player.lives):state.mode==="골든벨"?(player.alive===false?"🔔 탈락":"🔔 생존 중"):"";
-  if(!q){$("sq").textContent="교사가 문제를 시작할 때까지 기다려 주세요.";$("sopts").innerHTML="";return}
+  if(!q){$("sq").classList.remove("rich");$("sq").textContent="교사가 문제를 시작할 때까지 기다려 주세요.";$("sopts").innerHTML="";return}
   if(state.idx!==last){last=state.idx;$("result").textContent="";$("explain").textContent=""}
-  $("sq").textContent=q.q;$("sopts").innerHTML=q.opts.map((x,i)=>'<button class="sopt a'+(i+1)+'" onclick="answer('+i+')" '+(player.alive===false?'disabled':'')+'>'+(i+1)+'. '+x+'</button>').join("");
+  const canAnswer=state.running&&player.answer==null&&player.alive!==false;
+  $("sq").innerHTML=richQ(q);$("sq").classList.toggle("rich",!!(q.table||q.box));$("sopts").innerHTML=q.opts.map((x,i)=>'<button class="sopt a'+(i+1)+(player.answer===i?' picked':'')+'" onclick="answer('+i+')" '+(canAnswer?'':'disabled')+'>'+"①②③④⑤"[i]+' '+escQ(x)+'</button>').join("");
+  $("result").innerHTML=(!state.running&&player.answer==null&&!state.reveal)?'<span style="font-size:24px">'+(state.endAt?"⏰ 시간이 끝났어요":"⏸ 선생님이 시작하면 고를 수 있어요")+'</span>':"";
   if(player.answer!=null&&!state.reveal)$("result").textContent="제출 완료 ✓";
   if(state.reveal&&player.answer!=null){$("result").textContent=player.correct?"⭕ 정답!":"❌ 오답";$("explain").textContent=q.ex||""}
   if(player.alive===false)$("result").textContent=state.mode==="서바이벌"?"💔 탈락":"❌ 골든벨 탈락";
@@ -167,10 +276,10 @@ function initManage(){
  async function load(){room=localStorage.getItem("qc2_room")||"";data=null;try{if(!db)throw fbErr||new Error("Firebase 준비 실패");if(!room){$("list").innerHTML="교사 화면에서 먼저 방을 만들어 주세요.";$("cnt").textContent="";return}let s=await db.collection(QC_ROOT).doc(room).get();if(!s.exists){$("list").innerHTML="방을 찾을 수 없습니다. 교사 화면에서 방을 다시 만들어 주세요.";return}data=s.data();render()}catch(e){$("merr").textContent=e.message}}
  window.reloadManage=load;
  function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
- function render(){let a=data?.questions||[];$("cnt").textContent=a.length+"개";$("list").innerHTML=a.map((x,i)=>`<div class=qitem><b>${i+1}. ${esc(x.q)}</b><div class=small>${x.opts.map((o,j)=>j===x.ans?'<b style="color:#159447">✔ '+esc(o)+'</b>':esc(o)).join(" / ")} · ${x.sec||15}초</div><button class="ctl danger" data-del="${i}">삭제</button></div>`).join("");document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>del(+b.dataset.del))}
+ function render(){let a=data?.questions||[];$("cnt").textContent=a.length+"개";$("list").innerHTML=a.map((x,i)=>`<div class=qitem><b>${i+1}. ${esc(x.q)}${x.table?" 📋표":""}${x.box?" 〈보기〉":""}</b><div class=small>${x.opts.map((o,j)=>j===x.ans?'<b style="color:#159447">✔ '+esc(o)+'</b>':esc(o)).join(" / ")} · ${x.sec||15}초</div><button class="ctl danger" data-del="${i}">삭제</button></div>`).join("");document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>del(+b.dataset.del))}
  async function save(a){await db.collection(QC_ROOT).doc(room).update({questions:a});data.questions=a;render()}
  function msg(t,ok){$("setMsg").textContent=t;$("setMsg").style.color=ok?"#159447":"#b22"}
- function validSet(a){if(!Array.isArray(a)||!a.length)throw new Error("문제 세트가 비어 있습니다.");a.forEach((x,i)=>{if(typeof x.q!=="string"||!x.q.trim())throw new Error((i+1)+"번 문제의 문제 글이 없습니다.");if(!Array.isArray(x.opts)||x.opts.length<2||x.opts.length>4||x.opts.some(o=>typeof o!=="string"||!o.trim()))throw new Error((i+1)+"번 문제의 보기는 2~4개여야 합니다.");if(!Number.isInteger(x.ans)||x.ans<0||x.ans>=x.opts.length)throw new Error((i+1)+"번 문제의 정답 번호가 올바르지 않습니다.")});return a.map(x=>({q:x.q,opts:x.opts,ans:x.ans,sec:+x.sec||15,ex:x.ex||""}))}
+ function validSet(a){if(!Array.isArray(a)||!a.length)throw new Error("문제 세트가 비어 있습니다.");a.forEach((x,i)=>{if(typeof x.q!=="string"||!x.q.trim())throw new Error((i+1)+"번 문제의 문제 글이 없습니다.");if(!Array.isArray(x.opts)||x.opts.length<2||x.opts.length>5||x.opts.some(o=>typeof o!=="string"||!o.trim()))throw new Error((i+1)+"번 문제의 보기는 2~5개여야 합니다.");if(!Number.isInteger(x.ans)||x.ans<0||x.ans>=x.opts.length)throw new Error((i+1)+"번 문제의 정답 번호가 올바르지 않습니다.")});return a.map(x=>{const o={q:x.q,opts:x.opts,ans:x.ans,sec:+x.sec||15,ex:x.ex||""};if(x.table)o.table=x.table;if(x.q2)o.q2=x.q2;if(x.box)o.box=x.box;return o})}
  async function putSet(arr,replace){if(!data)return alert("교사 화면에서 먼저 방을 만드세요.");try{const add=validSet(arr);if(replace&&!confirm("지금 방의 문제 "+((data.questions||[]).length)+"개를 지우고 "+add.length+"문제로 바꿀까요?"))return;await save(replace?add:(data.questions||[]).concat(add));msg("✓ "+add.length+"문제를 "+(replace?"새로 넣었습니다.":"추가했습니다.")+" (전체 "+data.questions.length+"문제)",true)}catch(e){msg("⚠️ "+e.message,false)}}
  function parsed(){try{return JSON.parse($("setJson").value)}catch(e){msg("⚠️ 세트 코드를 읽을 수 없습니다. 복사한 내용을 그대로 붙여 넣었는지 확인해 주세요.",false);return null}}
  $("setAddBtn").onclick=()=>putSet(QUESTION_SETS[$("setSel").value],false);
@@ -178,9 +287,10 @@ function initManage(){
  $("jsonAddBtn").onclick=()=>{const a=parsed();if(a)putSet(a,false)};
  $("jsonReplaceBtn").onclick=()=>{const a=parsed();if(a)putSet(a,true)};
  $("clearBtn").onclick=async()=>{if(!data||!(data.questions||[]).length)return;if(!confirm("문제 "+data.questions.length+"개를 모두 지울까요?"))return;await save([]);msg("문제를 모두 지웠습니다.",true)};
- $("addBtn").onclick=async()=>{if(!data)return alert("교사 화면에서 먼저 방을 만드세요.");let opts=[$("o0").value,$("o1").value,$("o2").value,$("o3").value].map(x=>x.trim()).filter(Boolean);if(!$("mq").value.trim()||opts.length<2)return alert("문제와 보기를 2개 이상 입력하세요.");let ans=+$("mans").value;if(ans>=opts.length)return alert("정답 번호가 보기 개수보다 큽니다.");await save((data.questions||[]).concat([{q:$("mq").value.trim(),opts,ans,sec:+$("msec").value||15,ex:$("mex").value}]));["mq","o0","o1","o2","o3","mex"].forEach(id=>$(id).value="")};
+ $("addBtn").onclick=async()=>{if(!data)return alert("교사 화면에서 먼저 방을 만드세요.");let opts=[$("o0").value,$("o1").value,$("o2").value,$("o3").value,$("o4").value].map(x=>x.trim()).filter(Boolean);if(!$("mq").value.trim()||opts.length<2)return alert("문제와 보기를 2개 이상 입력하세요.");let ans=+$("mans").value;if(ans>=opts.length)return alert("정답 번호가 보기 개수보다 큽니다.");await save((data.questions||[]).concat([{q:$("mq").value.trim(),opts,ans,sec:+$("msec").value||15,ex:$("mex").value}]));["mq","o0","o1","o2","o3","o4","mex"].forEach(id=>$(id).value="")};
  async function del(i){let a=(data.questions||[]).slice();a.splice(i,1);await save(a)}
  load();
 }
+const hmUrl=location.href.split("#")[0]+"#student";$("hmLink").textContent=hmUrl;$("hmCopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(hmUrl).then(()=>{$("hmCopy").textContent="복사됨 ✓"})};
 route();
 </script></body></html>
