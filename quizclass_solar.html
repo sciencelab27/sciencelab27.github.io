@@ -1,0 +1,186 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuizClass · 태양계의 구성</title><style>
+:root{--navy:#102747;--blue:#2879f4;--bg:#eaf4ff;--line:#c4dcf5;--muted:#60748b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:linear-gradient(135deg,#f1f8ff,#dcecff);color:#10203b}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}.top{min-height:78px;background:#f8fbff;display:flex;align-items:center;gap:14px;padding:10px 24px;border-bottom:1px solid #cfe1f5}.logo{font-size:29px;font-weight:950}.logo b{color:#4c55ff}.spacer{flex:1}.pill,.ctl{padding:12px 16px;border-radius:13px;font-weight:850}.pill{background:#e7f0fb}.room{background:white;border:2px solid #9bc2ef;padding:7px 15px;border-radius:15px;text-align:center}.pin{font-size:23px;font-weight:950;color:#315fe7}
+.layout{display:grid;grid-template-columns:210px minmax(480px,1fr) 340px;gap:13px;padding:13px;max-width:1600px;margin:auto}.side{background:var(--navy);color:white;border-radius:19px;padding:17px;min-height:760px}.mode{width:100%;padding:13px;margin:4px 0;border-radius:12px;background:transparent;color:white;text-align:left;font-weight:850}.mode.active{background:linear-gradient(90deg,#5b50ff,#7166ff)}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 8px 24px #204a7712;padding:17px;margin-bottom:13px}.question{min-height:470px}.qmeta{display:flex;gap:9px;align-items:center}.qnum{background:#2d7df4;color:#fff;padding:9px 14px;border-radius:12px;font-size:21px;font-weight:950}.question h1{text-align:center;font-size:29px;margin:32px 8px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ans{padding:21px;border-radius:15px;font-size:18px;font-weight:850}.a1{background:#ff8f94}.a2{background:#69aafa}.a3{background:#ffd85e}.a4{background:#69da92}.correct{outline:5px solid #0fa85a}
+.primary{background:#2879f4;color:#fff}.success{background:#17ad61;color:#fff}.warn{background:#f0a31a;color:#fff}.danger{background:#ef5350;color:#fff}.gray{background:#e7eef6;color:#1e3552}.controls{display:flex;gap:8px;flex-wrap:wrap}.timer{display:flex;justify-content:space-between;align-items:center}.circle{width:90px;height:90px;border-radius:50%;border:9px solid #1bb564;display:grid;place-items:center;font-size:32px;font-weight:950}
+.barrow{display:flex;align-items:flex-end;gap:13px;height:205px;padding:18px 7px 0}.barcol{flex:1;text-align:center;font-weight:900}.bar{border-radius:9px 9px 0 0;min-height:7px}.barcol:nth-child(1) .bar{background:#ff6598}.barcol:nth-child(2) .bar{background:#4e98f6}.barcol:nth-child(3) .bar{background:#ffc93d}.barcol:nth-child(4) .bar{background:#37c97a}.rankrow{display:flex;justify-content:space-between;border-bottom:1px solid #e7edf5;padding:8px}.small{color:var(--muted);font-size:14px}
+.setup{max-width:1080px;margin:28px auto;padding:0 17px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{width:100%;padding:12px;border:1px solid #c9d5e5;border-radius:10px;margin:5px 0 11px}.qitem{padding:12px;border:1px solid #dce5ef;border-radius:12px;margin:8px 0}.student{max-width:560px;margin:28px auto;padding:15px}.student .card{text-align:center}.sopt{display:block;width:100%;padding:19px;margin:9px 0;border-radius:15px;font-size:18px;font-weight:850}.bigresult{font-size:48px;font-weight:950;margin:18px}.hearts{font-size:25px}.hidden{display:none!important}.statusdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#18b467;margin-right:6px}
+@media(max-width:1100px){.layout{grid-template-columns:175px 1fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:13px}.right .card{margin:0}}@media(max-width:760px){.top .pill,.room{display:none}.layout{display:block}.side{min-height:auto;margin-bottom:12px}.answers,.grid2,.right{display:block}.right .card{margin-bottom:12px}.question h1{font-size:23px}}
+
+/* QuizClass 2.1 monitor layout fixes */
+html,body{max-width:100%;overflow-x:hidden}
+.layout{grid-template-columns:190px minmax(420px,1fr) minmax(280px,330px)}
+.side{min-width:0}
+main,.right{min-width:0}
+@media(max-width:1250px){
+ .layout{grid-template-columns:180px minmax(0,1fr)}
+ .right{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .right .card:last-child{grid-column:1/-1}
+}
+@media(max-width:900px){
+ .layout{grid-template-columns:160px minmax(0,1fr);padding:8px;gap:8px}
+ .right{grid-column:1/-1}
+ .top{padding:8px 12px}
+ .logo{font-size:23px}
+ .question h1{font-size:23px;margin:20px 5px}
+ .ans{padding:15px;font-size:16px}
+}
+
+.view{display:none}.view.on{display:block}
+.copy{text-align:center;font-size:12px;color:#60748b;padding:10px 0 16px}
+.studentlink{font-size:13px;color:#60748b;margin-left:6px;word-break:break-all}
+</style></head><body>
+
+<!-- 첫 화면 -->
+<section class="view" id="v-home"><div class="setup"><div class="card" style="text-align:center;padding:55px"><div class="logo">⚗ Quiz<b>Class</b></div><h1>태양계의 구성 복습 퀴즈</h1><p class="small">VII. 태양계 · 1. 태양계의 구성 · 기본·보통·도전 15문제</p><p><a href="#teacher"><button class="ctl primary">👩‍🏫 교사 화면</button></a> <a href="#student"><button class="ctl success">📱 학생 참여</button></a> <a href="#manage"><button class="ctl warn">📝 문제 관리</button></a></p><p class="small">교사가 방을 만든 뒤 학생에게 PIN과 학생 주소(이 파일 주소 뒤에 #student)를 알려 주세요.</p></div></div></section>
+
+<!-- 교사 화면 -->
+<section class="view" id="v-teacher"><header class=top><div class=logo>⚗ Quiz<b>Class</b></div><a href="#home"><button class=pill>⌂ 홈</button></a><a href="#manage"><button class=pill>▣ 문제 관리</button></a><span class="studentlink" id="slink"></span><div class=spacer></div><div class=room>태양계의 구성<br>PIN <span class=pin id=pin>------</span></div></header>
+<div id="errorBox" class="hidden" style="max-width:1500px;margin:12px auto 0;padding:14px 18px;background:#fff0f0;border:2px solid #ef5350;border-radius:14px;color:#9b1c1c;font-weight:800"></div><div class=layout><aside class=side><h3>게임 모드</h3><button class="mode active" data-m="기본 퀴즈">🎯 기본 퀴즈</button><button class=mode data-m="스피드 퀴즈">⚡ 스피드 퀴즈</button><button class=mode data-m="골든벨">🔔 골든벨</button><button class=mode data-m="서바이벌">❤️ 서바이벌</button><button class=mode data-m="익명 형성평가">📊 익명 형성평가</button><hr><p>현재 문제</p><h2 id=progress>0 / 0</h2><button class="ctl gray" id="newRoomBtn">새 방 만들기</button></aside>
+<main><section class="card question"><div class=qmeta><span class=qnum id=qnum>Q</span><span class=pill>중학교 과학</span></div><h1 id=qtext>학생 입장을 확인한 뒤 문제를 시작하세요.</h1><div class=answers id=answers></div></section>
+<section class=card><div class=controls><button class="ctl primary" id=prevBtn>◀ 이전</button><button class="ctl danger" id=startBtn>▶ 문제 시작</button><button class="ctl primary" id=nextBtn>다음 ▶</button><button class="ctl success" id=revealBtn>👁 정답 공개</button><button class="ctl warn" id=exBtn>📖 해설</button></div></section>
+<section class=card><h3>🏆 실시간 순위</h3><div id=ranking></div></section></main>
+<aside class=right><section class="card timer"><div><h3>⌛ 남은 시간</h3><div class=small id=modeLabel></div></div><div class=circle id=time>--</div></section>
+<section class=card><h3>응답 현황 <span id=submitted></span></h3><div class=barrow id=bars></div><p class=small id=waiting></p></section>
+<section class=card><h3>참여 학생 <span id=pcount></span></h3><div id=players></div></section></aside></div></section>
+
+<!-- 학생 화면 -->
+<section class="view" id="v-student"><div class=student>
+<div class=card id=joinbox><div class=logo>Quiz<b>Class</b></div><h2>수업 참여</h2>
+<div id=joinError class=hidden style="margin:10px 0;padding:10px;background:#fff0f0;border:1px solid #ef5350;border-radius:10px;color:#9b1c1c;font-weight:750"></div>
+<input id=sroom class=field inputmode=numeric placeholder="6자리 PIN"><input id=sname class=field placeholder="이름 또는 번호">
+<button class="ctl primary" id=joinBtn type=button>입장하기</button>
+<p class=small id=jscheck>페이지 준비 중...</p></div>
+<div class="card hidden" id=game><div class=small id=status></div><div class=hearts id=hearts></div><h2 id=sq>교사가 문제를 시작할 때까지 기다려 주세요.</h2><div id=sopts></div><div class=bigresult id=result></div><p id=explain></p></div></div></section>
+
+<!-- 문제 관리 -->
+<section class="view" id="v-manage"><div class=setup>
+<div class=card><div class=logo>Quiz<b>Class</b> 문제 관리</div><p class=small>현재 교사 방의 문제를 편집합니다.</p><a href="#teacher">← 교사 화면</a><div id=merr style="color:#b22;margin-top:10px"></div></div>
+<div class=card><h2>📦 문제 세트 불러오기</h2><p class=small>만들어 둔 문제 세트를 한 번에 넣습니다. 교사 화면에서 방을 만든 뒤 사용하세요.</p>
+<select id=setSel class=field></select><div class=controls><button class="ctl primary" id=setAddBtn>목록 뒤에 추가</button><button class="ctl warn" id=setReplaceBtn>기존 문제 지우고 바꾸기</button></div>
+<details style="margin-top:14px"><summary class=small style="cursor:pointer">다른 문제 세트 붙여넣기 (Claude가 만들어 준 세트 코드)</summary><textarea id=setJson class=field style="min-height:140px;font-family:monospace;font-size:13px" placeholder='[{"q":"문제","opts":["보기1","보기2","보기3","보기4"],"ans":0,"sec":15,"ex":"해설"}]'></textarea><div class=controls><button class="ctl primary" id=jsonAddBtn>붙여넣은 세트 추가</button><button class="ctl warn" id=jsonReplaceBtn>기존 문제 지우고 바꾸기</button></div></details>
+<div id=setMsg class=small style="margin-top:10px;font-weight:800"></div></div>
+<div class=grid2><div class=card><h2>문제 추가</h2><textarea id=mq class=field placeholder="문제"></textarea><input id=o0 class=field placeholder="① 보기"><input id=o1 class=field placeholder="② 보기"><input id=o2 class=field placeholder="③ 보기 (OX 문제면 비워 두기)"><input id=o3 class=field placeholder="④ 보기 (OX 문제면 비워 두기)"><select id=mans class=field><option value=0>정답 ①</option><option value=1>정답 ②</option><option value=2>정답 ③</option><option value=3>정답 ④</option></select><input id=msec type=number class=field value=15 min=5><textarea id=mex class=field placeholder="해설"></textarea><button class="ctl success" id=addBtn>+ 문제 추가</button></div>
+<div class=card><h2>문제 목록 <span id=cnt></span></h2><button class="ctl danger" id=clearBtn style="margin-bottom:8px">문제 모두 지우기</button><div id=list></div></div></div></div></section>
+
+<div class="copy">Copyright 2026 sapphire</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const QC_CONFIG={
+ apiKey:"AIzaSyAis4MfE6-oamhQZ_iD7ND-qfcD2Dcr8BQ",
+ authDomain:"sciencelab27-5b82f.firebaseapp.com",
+ projectId:"sciencelab27-5b82f",
+ storageBucket:"sciencelab27-5b82f.firebasestorage.app",
+ messagingSenderId:"412075132650",
+ appId:"1:412075132650:web:5630ae2484e7dcd1393993"
+};
+const QC_ROOT="quizclass_v2";
+const QUESTION_SETS={"태양계의 구성 복습 15문제 (VII-1, 기본·보통·도전)": [{"q": "[기본] 태양계의 중심에 있으며 스스로 빛을 내는 천체는?", "opts": ["지구", "태양", "달", "목성"], "ans": 1, "sec": 15, "ex": "태양은 태양계의 중심에 있으며 스스로 빛을 내는 천체입니다."}, {"q": "[기본] 위성은 태양을 중심으로 공전한다.", "opts": ["O", "X"], "ans": 1, "sec": 15, "ex": "위성은 행성을 중심으로 공전합니다. 예) 달은 지구의 위성"}, {"q": "[기본] 광구에 나타나는 불규칙한 모양의 어두운 부분은?", "opts": ["쌀알 무늬", "홍염", "흑점", "코로나"], "ans": 2, "sec": 15, "ex": "흑점은 광구에 나타나는 불규칙한 모양의 어두운 부분으로, 주변보다 온도가 낮아 어둡게 보입니다."}, {"q": "[기본] 지구형 행성은 목성형 행성보다 질량과 반지름이 크다.", "opts": ["O", "X"], "ans": 1, "sec": 15, "ex": "지구형 행성은 목성형 행성보다 질량과 반지름이 비교적 작습니다."}, {"q": "[기본] 태양에서 전기적 성질을 띤 입자들이 우주로 방출되는 것은?", "opts": ["오로라", "플레어", "코로나", "태양풍"], "ans": 3, "sec": 15, "ex": "태양에서 우주로 방출되는 전기적 성질을 띤 입자들을 태양풍이라고 합니다."}, {"q": "[보통] 목성형 행성이 아닌 것은?", "opts": ["토성", "천왕성", "화성", "해왕성"], "ans": 2, "sec": 20, "ex": "화성은 지구형 행성입니다. 목성형 행성: 목성, 토성, 천왕성, 해왕성"}, {"q": "[보통] 채층 위로 넓게 뻗어 있으며 진주색을 띠는 태양의 대기는?", "opts": ["코로나", "채층", "광구", "흑점"], "ans": 0, "sec": 20, "ex": "코로나는 채층 위로 넓게 뻗어 있으며 진주색을 띱니다. 채층은 광구 바로 위를 얇게 둘러싸며 붉은색을 띱니다."}, {"q": "[보통] 혜성은 얼음과 먼지로 이루어져 있고, 태양과 가까워질 때 꼬리가 생긴다.", "opts": ["O", "X"], "ans": 0, "sec": 20, "ex": "혜성은 얼음과 먼지로 이루어져 있고, 태양과 가까워지면 꼬리가 생깁니다."}, {"q": "[보통] 광구에서 코로나까지 물질이 솟아오르는 현상은?", "opts": ["플레어", "홍염", "쌀알 무늬", "오로라"], "ans": 1, "sec": 20, "ex": "홍염은 광구에서 코로나까지 물질이 솟아오르는 현상입니다. 플레어는 흑점 부근의 강력한 폭발입니다."}, {"q": "[보통] 흑점 수는 약 몇 년을 주기로 많아졌다 적어질까?", "opts": ["약 1년", "약 5년", "약 11년", "약 100년"], "ans": 2, "sec": 20, "ex": "흑점 수는 약 11년을 주기로 많아졌다 적어지며, 태양 활동이 활발할수록 많아집니다."}, {"q": "[도전] 명왕성이 행성이 아닌 왜소 행성으로 분류되는 까닭은?", "opts": ["태양을 중심으로 공전하지 않아서", "궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못해서", "모양이 둥글지 않아서", "스스로 빛을 내서"], "ans": 1, "sec": 30, "ex": "명왕성은 태양을 중심으로 공전하고 둥글지만, 궤도 주변의 다른 천체들에게 지배적인 역할을 하지 못해 왜소 행성으로 분류됩니다."}, {"q": "[도전] 질량 14.54, 반지름 4.01(지구 = 1), 위성 27개, 고리가 있는 행성은 어느 무리일까?", "opts": ["지구형 행성", "목성형 행성"], "ans": 1, "sec": 30, "ex": "질량과 반지름이 크고, 위성이 많으며, 고리가 있으므로 목성형 행성입니다. (천왕성)"}, {"q": "[도전] 흑점은 주변보다 온도가 높아서 어둡게 보인다.", "opts": ["O", "X"], "ans": 1, "sec": 30, "ex": "흑점은 주변보다 온도가 낮아서 어둡게 보입니다."}, {"q": "[도전] 태양 활동이 활발할 때 지구에 나타날 수 있는 일로 옳지 않은 것은?", "opts": ["오로라가 더 자주 나타난다", "무선 통신 장애가 생길 수 있다", "지구의 공전 속도가 빨라진다", "GPS 오류가 생길 수 있다"], "ans": 2, "sec": 30, "ex": "태양 활동이 활발하면 오로라, 통신 장애, GPS 오류, 인공위성·전력 시스템 장애 등이 생길 수 있지만 지구의 공전 속도는 변하지 않습니다."}, {"q": "[도전] 가니메데는 목성을 중심으로 공전하고, 모양이 둥글며, 수성보다 크다. 가니메데는 무엇일까?", "opts": ["행성", "왜소 행성", "소행성", "위성"], "ans": 3, "sec": 30, "ex": "가니메데는 행성인 목성을 중심으로 공전하므로 위성입니다. 크기가 아니라 무엇을 중심으로 공전하는지가 기준입니다."}]};
+const DEFAULT_Q=QUESTION_SETS[Object.keys(QUESTION_SETS)[0]];
+const $=id=>document.getElementById(id);
+let db=null,fbErr=null;
+try{firebase.initializeApp(QC_CONFIG);db=firebase.firestore()}catch(e){fbErr=e}
+const started={};
+function route(){const v=(location.hash||"#home").slice(1);const name=["teacher","student","manage"].includes(v)?v:"home";document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+name));if(!started[name]){started[name]=true;({teacher:initTeacher,student:initStudent,manage:initManage,home:()=>{}})[name]()}else if(name==="manage"&&window.reloadManage)reloadManage()}
+window.addEventListener("hashchange",route);
+
+/* ---------- 교사 ---------- */
+function initTeacher(){
+ let state=null,questions=[],players={},unsub=null,room=localStorage.getItem("qc2_room")||"";
+ $("slink").textContent="학생 주소: "+location.href.split("#")[0]+"#student";
+ function showError(e){console.error(e);let b=$("errorBox");b.classList.remove("hidden");b.innerHTML="⚠️ Firebase 연결 오류: "+(e?.message||e)}
+ if(!db){showError(fbErr||"Firebase 준비 실패");return}
+ function code(){return String(Math.floor(100000+Math.random()*900000))}
+ async function newRoom(){try{room=code();localStorage.setItem("qc2_room",room);state={mode:"기본 퀴즈",idx:-1,running:false,reveal:false,endAt:0,createdAt:Date.now(),players:{},questions:DEFAULT_Q};await db.collection(QC_ROOT).doc(room).set(state);listen()}catch(e){showError(e)}}
+ async function ensure(){try{if(!room)return newRoom();let s=await db.collection(QC_ROOT).doc(room).get();if(!s.exists)return newRoom();listen()}catch(e){showError(e)}}
+ function listen(){if(unsub)unsub();unsub=db.collection(QC_ROOT).doc(room).onSnapshot(s=>{if(s.exists){state=s.data();questions=state.questions||[];players=state.players||{};render()}},showError)}
+ async function patch(o){try{await db.collection(QC_ROOT).doc(room).update(o)}catch(e){showError(e)}}
+ $("newRoomBtn").onclick=()=>{if(confirm("새 방을 만들까요? 학생들은 새 PIN으로 다시 들어와야 합니다."))newRoom()};
+ document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>patch({mode:b.dataset.m}));
+ $("startBtn").onclick=async()=>{let q=questions[state?.idx];if(!q)return alert("먼저 '다음'을 눌러 문제를 선택하세요.");let ps={};Object.entries(players).forEach(([n,p])=>ps[n]={...p,answer:null,correct:null,answeredAt:null});await patch({players:ps,running:true,reveal:false,endAt:Date.now()+q.sec*1000})};
+ $("nextBtn").onclick=()=>state&&state.idx<questions.length-1&&patch({idx:state.idx+1,running:false,reveal:false,endAt:0});
+ $("prevBtn").onclick=()=>state&&state.idx>0&&patch({idx:state.idx-1,running:false,reveal:false,endAt:0});
+ $("revealBtn").onclick=()=>patch({reveal:true,running:false});
+ $("exBtn").onclick=()=>alert(questions[state?.idx]?.ex||"등록된 해설이 없습니다.");
+ function render(){
+  if(!state)return;$("pin").textContent=room;$("modeLabel").textContent=state.mode;$("progress").textContent=`${state.idx+1<1?0:state.idx+1} / ${questions.length}`;
+  document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("active",x.dataset.m===state.mode));
+  let q=questions[state.idx];if(q){$("qnum").textContent="Q "+(state.idx+1);$("qtext").textContent=q.q;$("answers").innerHTML=q.opts.map((x,i)=>`<div class="ans a${i+1} ${state.reveal&&i===q.ans?'correct':''}">${i+1}　${x}</div>`).join("")}else{$("qtext").textContent="학생 입장을 확인한 뒤 다음 문제를 선택하세요.";$("answers").innerHTML=""}
+  let arr=Object.entries(players),n=q?q.opts.length:4,counts=Array(n).fill(0);arr.forEach(([k,p])=>{if(Number.isInteger(p.answer)&&p.answer<n)counts[p.answer]++});let mx=Math.max(1,...counts),sub=counts.reduce((a,b)=>a+b,0);
+  $("submitted").textContent=`${sub} / ${arr.length}명 제출`;$("bars").innerHTML=counts.map((c,i)=>`<div class=barcol><b>${c}명</b><div class=bar style="height:${Math.max(7,c/mx*145)}px"></div>${q&&q.opts.length===2?q.opts[i]:i+1}</div>`).join("");$("waiting").textContent=arr.length-sub?`미제출 ${arr.length-sub}명`:"모두 제출했습니다.";$("pcount").textContent=`${arr.length}명`;
+  $("players").innerHTML=arr.map(([k,p])=>`<div class=rankrow><span>${state.mode==="익명 형성평가"?"학생":(p.name||k)}</span><span>${p.answer==null?"대기":"제출 ✓"} ${p.alive===false?" · 탈락":""}</span></div>`).join("")||"<span class=small>아직 입장한 학생이 없습니다.</span>";
+  let ranked=arr.filter(x=>state.mode!=="익명 형성평가").sort((a,b)=>(b[1].score||0)-(a[1].score||0));$("ranking").innerHTML=state.mode==="익명 형성평가"?"<span class=small>익명 모드에서는 순위를 표시하지 않습니다.</span>":ranked.slice(0,5).map(([k,p],i)=>`<div class=rankrow><b>${i+1}. ${p.name||k}</b><b>${p.score||0}점</b></div>`).join("")||"<span class=small>응답 후 순위가 표시됩니다.</span>";
+  let remain=state.running?Math.max(0,Math.ceil((state.endAt-Date.now())/1000)):0;$("time").textContent=q?(state.running?remain:"Ⅱ"):"--";if(state.running&&remain<=0)patch({running:false});
+ }
+ setInterval(render,500);ensure();
+}
+
+/* ---------- 학생 ---------- */
+function initStudent(){
+ let who="",room="",state=null,player=null,last=-99,busy=false,key="";
+ function err(e){console.error(e);let b=$("joinError");b.classList.remove("hidden");b.textContent="⚠️ "+(e&&e.message?e.message:e)}
+ function safeKey(x){return x.replace(/[.~*/\[\]]/g,"_")}
+ if(db){$("jscheck").textContent="✓ 참여 준비 완료";$("jscheck").style.color="#159447"}else{$("jscheck").textContent="⚠️ Firebase 준비 실패";err(fbErr||"Firebase 준비 실패")}
+ async function join(){
+  if(busy)return;room=$("sroom").value.trim();who=$("sname").value.trim();
+  if(!room||!who){err("PIN과 이름을 모두 입력해 주세요.");return}
+  if(!db){err("Firebase가 아직 준비되지 않았습니다. 새로고침해 주세요.");return}
+  busy=true;$("joinBtn").textContent="입장 중...";
+  try{const ref=db.collection(QC_ROOT).doc(room),snap=await ref.get();if(!snap.exists)throw new Error("방을 찾을 수 없습니다. PIN을 확인해 주세요.");
+   const d=snap.data(),ps=d.players||{};key=safeKey(who);if(!ps[key])ps[key]={name:who,score:0,answer:null,correct:null,alive:true,lives:3,joinedAt:Date.now()};
+   await ref.update({players:ps});$("joinbox").classList.add("hidden");$("game").classList.remove("hidden");
+   ref.onSnapshot(s=>{if(s.exists){state=s.data();player=(state.players||{})[key]||null;render()}},err);
+  }catch(e){err(e);busy=false;$("joinBtn").textContent="입장하기"}
+ }
+ $("joinBtn").addEventListener("click",join);
+ async function answer(i){
+  if(!state||!state.running||!player||player.answer!=null||player.alive===false)return;
+  let q=state.questions[state.idx],correct=i===q.ans,score=player.score||0,lives=player.lives==null?3:player.lives,alive=player.alive!==false;
+  if(correct){let bonus=state.mode==="스피드 퀴즈"?Math.max(0,Math.ceil((state.endAt-Date.now())/1000))*5:0;score+=100+bonus}
+  if(!correct&&state.mode==="골든벨")alive=false;
+  if(!correct&&state.mode==="서바이벌"){lives=Math.max(0,lives-1);if(lives===0)alive=false}
+  let ps=Object.assign({},state.players||{});ps[key]=Object.assign({},player,{answer:i,correct,score,lives,alive,answeredAt:Date.now()});
+  try{await db.collection(QC_ROOT).doc(room).update({players:ps})}catch(e){alert("답 제출 오류: "+e.message)}
+ }
+ window.answer=answer;
+ function render(){
+  if(!state||!player)return;let q=state.questions&&state.questions[state.idx];
+  $("status").textContent=state.mode+" · "+who+" · "+(player.score||0)+"점";
+  $("hearts").textContent=state.mode==="서바이벌"?"내 생명 "+"❤️".repeat(player.lives==null?3:player.lives):state.mode==="골든벨"?(player.alive===false?"🔔 탈락":"🔔 생존 중"):"";
+  if(!q){$("sq").textContent="교사가 문제를 시작할 때까지 기다려 주세요.";$("sopts").innerHTML="";return}
+  if(state.idx!==last){last=state.idx;$("result").textContent="";$("explain").textContent=""}
+  $("sq").textContent=q.q;$("sopts").innerHTML=q.opts.map((x,i)=>'<button class="sopt a'+(i+1)+'" onclick="answer('+i+')" '+(player.alive===false?'disabled':'')+'>'+(i+1)+'. '+x+'</button>').join("");
+  if(player.answer!=null&&!state.reveal)$("result").textContent="제출 완료 ✓";
+  if(state.reveal&&player.answer!=null){$("result").textContent=player.correct?"⭕ 정답!":"❌ 오답";$("explain").textContent=q.ex||""}
+  if(player.alive===false)$("result").textContent=state.mode==="서바이벌"?"💔 탈락":"❌ 골든벨 탈락";
+ }
+}
+
+/* ---------- 문제 관리 ---------- */
+function initManage(){
+ let room="",data=null;
+ Object.keys(QUESTION_SETS).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k+" — "+QUESTION_SETS[k].length+"문제";$("setSel").appendChild(o)});
+ async function load(){room=localStorage.getItem("qc2_room")||"";data=null;try{if(!db)throw fbErr||new Error("Firebase 준비 실패");if(!room){$("list").innerHTML="교사 화면에서 먼저 방을 만들어 주세요.";$("cnt").textContent="";return}let s=await db.collection(QC_ROOT).doc(room).get();if(!s.exists){$("list").innerHTML="방을 찾을 수 없습니다. 교사 화면에서 방을 다시 만들어 주세요.";return}data=s.data();render()}catch(e){$("merr").textContent=e.message}}
+ window.reloadManage=load;
+ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+ function render(){let a=data?.questions||[];$("cnt").textContent=a.length+"개";$("list").innerHTML=a.map((x,i)=>`<div class=qitem><b>${i+1}. ${esc(x.q)}</b><div class=small>${x.opts.map((o,j)=>j===x.ans?'<b style="color:#159447">✔ '+esc(o)+'</b>':esc(o)).join(" / ")} · ${x.sec||15}초</div><button class="ctl danger" data-del="${i}">삭제</button></div>`).join("");document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>del(+b.dataset.del))}
+ async function save(a){await db.collection(QC_ROOT).doc(room).update({questions:a});data.questions=a;render()}
+ function msg(t,ok){$("setMsg").textContent=t;$("setMsg").style.color=ok?"#159447":"#b22"}
+ function validSet(a){if(!Array.isArray(a)||!a.length)throw new Error("문제 세트가 비어 있습니다.");a.forEach((x,i)=>{if(typeof x.q!=="string"||!x.q.trim())throw new Error((i+1)+"번 문제의 문제 글이 없습니다.");if(!Array.isArray(x.opts)||x.opts.length<2||x.opts.length>4||x.opts.some(o=>typeof o!=="string"||!o.trim()))throw new Error((i+1)+"번 문제의 보기는 2~4개여야 합니다.");if(!Number.isInteger(x.ans)||x.ans<0||x.ans>=x.opts.length)throw new Error((i+1)+"번 문제의 정답 번호가 올바르지 않습니다.")});return a.map(x=>({q:x.q,opts:x.opts,ans:x.ans,sec:+x.sec||15,ex:x.ex||""}))}
+ async function putSet(arr,replace){if(!data)return alert("교사 화면에서 먼저 방을 만드세요.");try{const add=validSet(arr);if(replace&&!confirm("지금 방의 문제 "+((data.questions||[]).length)+"개를 지우고 "+add.length+"문제로 바꿀까요?"))return;await save(replace?add:(data.questions||[]).concat(add));msg("✓ "+add.length+"문제를 "+(replace?"새로 넣었습니다.":"추가했습니다.")+" (전체 "+data.questions.length+"문제)",true)}catch(e){msg("⚠️ "+e.message,false)}}
+ function parsed(){try{return JSON.parse($("setJson").value)}catch(e){msg("⚠️ 세트 코드를 읽을 수 없습니다. 복사한 내용을 그대로 붙여 넣었는지 확인해 주세요.",false);return null}}
+ $("setAddBtn").onclick=()=>putSet(QUESTION_SETS[$("setSel").value],false);
+ $("setReplaceBtn").onclick=()=>putSet(QUESTION_SETS[$("setSel").value],true);
+ $("jsonAddBtn").onclick=()=>{const a=parsed();if(a)putSet(a,false)};
+ $("jsonReplaceBtn").onclick=()=>{const a=parsed();if(a)putSet(a,true)};
+ $("clearBtn").onclick=async()=>{if(!data||!(data.questions||[]).length)return;if(!confirm("문제 "+data.questions.length+"개를 모두 지울까요?"))return;await save([]);msg("문제를 모두 지웠습니다.",true)};
+ $("addBtn").onclick=async()=>{if(!data)return alert("교사 화면에서 먼저 방을 만드세요.");let opts=[$("o0").value,$("o1").value,$("o2").value,$("o3").value].map(x=>x.trim()).filter(Boolean);if(!$("mq").value.trim()||opts.length<2)return alert("문제와 보기를 2개 이상 입력하세요.");let ans=+$("mans").value;if(ans>=opts.length)return alert("정답 번호가 보기 개수보다 큽니다.");await save((data.questions||[]).concat([{q:$("mq").value.trim(),opts,ans,sec:+$("msec").value||15,ex:$("mex").value}]));["mq","o0","o1","o2","o3","mex"].forEach(id=>$(id).value="")};
+ async function del(i){let a=(data.questions||[]).slice();a.splice(i,1);await save(a)}
+ load();
+}
+route();
+</script></body></html>
